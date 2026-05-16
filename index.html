@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Денежная реформа Витте · 1895–1897</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f3ead2;
+    --cream-2: #e9dfbf;
+    --paper: #faf3df;
+    --ink: #221608;
+    --ink-soft: #4a371d;
+    --muted: #7a6342;
+    --gold: #b8893d;
+    --gold-bright: #d4a44a;
+    --gold-deep: #8a6526;
+    --crimson: #6b1518;
+    --crimson-soft: #8a2226;
+    --line: rgba(120, 90, 50, 0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Cormorant Garamond", "Times New Roman", serif;
+    font-size: 19px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--cream);
+    background-image:
+      radial-gradient(at 10% 0%, rgba(184, 137, 61, 0.10) 0%, transparent 50%),
+      radial-gradient(at 90% 100%, rgba(107, 21, 24, 0.07) 0%, transparent 55%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence baseFrequency='0.85' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.42  0 0 0 0 0.20  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--gold); color: var(--paper); }
+
+  /* ---------- TYPOGRAPHY ---------- */
+  h1, h2, h3 { font-family: "Playfair Display", "Times New Roman", serif; font-weight: 700; color: var(--ink); letter-spacing: 0.01em; }
+  .caps { font-family: "Cinzel", serif; letter-spacing: 0.22em; text-transform: uppercase; }
+
+  a { color: var(--crimson); text-decoration: none; border-bottom: 1px dotted var(--gold); transition: color .2s, border-color .2s; }
+  a:hover { color: var(--gold-deep); border-bottom-color: var(--crimson); }
+
+  /* ---------- LAYOUT ---------- */
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+  section { padding: 110px 0; position: relative; }
+  section + section { border-top: 1px solid var(--line); }
+
+  /* ---------- ORNAMENT ---------- */
+  .ornament { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 28px 0; color: var(--gold-deep); }
+  .ornament .line { height: 1px; background: linear-gradient(to right, transparent, var(--gold) 50%, transparent); flex: 1; max-width: 180px; }
+  .ornament svg { width: 32px; height: 32px; }
+
+  .small-ornament { display: flex; justify-content: center; margin: 22px 0; color: var(--gold-deep); }
+  .small-ornament svg { width: 28px; height: 14px; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 32px;
+    position: relative;
+    background:
+      radial-gradient(ellipse at center, rgba(212, 164, 74, 0.18) 0%, transparent 60%),
+      var(--cream);
+  }
+  .hero::before, .hero::after {
+    content: "";
+    position: absolute; left: 32px; right: 32px;
+    height: 4px;
+    background: linear-gradient(to right, transparent, var(--gold) 15%, var(--gold) 85%, transparent);
+    opacity: 0.6;
+  }
+  .hero::before { top: 28px; }
+  .hero::after { bottom: 28px; }
+
+  .hero .eyebrow { color: var(--gold-deep); font-size: 14px; margin-bottom: 32px; }
+  .hero h1 {
+    font-size: clamp(42px, 7vw, 92px);
+    line-height: 1.02;
+    font-weight: 900;
+    margin-bottom: 20px;
+    background: linear-gradient(180deg, var(--ink) 0%, var(--ink-soft) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero .dates {
+    font-family: "Cinzel", serif;
+    font-size: clamp(22px, 3.2vw, 38px);
+    letter-spacing: 0.4em;
+    color: var(--gold-deep);
+    margin-bottom: 36px;
+    padding-left: 0.4em;
+  }
+  .hero .lead {
+    max-width: 640px;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--ink-soft);
+    margin: 0 auto;
+  }
+  .hero .scroll-cue {
+    position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%);
+    color: var(--gold-deep); font-size: 12px; letter-spacing: 0.3em;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-num { color: var(--gold-deep); font-size: 13px; margin-bottom: 14px; }
+  h2 {
+    font-size: clamp(32px, 4.5vw, 50px);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .section-lead { font-size: 20px; color: var(--muted); max-width: 720px; margin-top: 14px; font-style: italic; }
+
+  /* ---------- TEXT COLUMNS ---------- */
+  .prose { max-width: 720px; }
+  .prose p { margin-bottom: 18px; }
+  .prose p.drop::first-letter {
+    font-family: "Playfair Display", serif;
+    font-size: 4.4em;
+    float: left;
+    line-height: 0.85;
+    margin: 8px 12px 0 0;
+    color: var(--gold-deep);
+    font-weight: 900;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; gap: 40px; } }
+
+  /* ---------- PORTRAIT CARD ---------- */
+  .portrait-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 36px;
+    box-shadow: 0 10px 40px rgba(80, 50, 10, 0.08);
+    position: relative;
+  }
+  .portrait-card::before {
+    content: ""; position: absolute; inset: 8px;
+    border: 1px solid var(--gold);
+    pointer-events: none;
+    opacity: 0.45;
+  }
+  .portrait-svg {
+    width: 100%; max-width: 220px; height: 280px;
+    margin: 0 auto 24px; display: block;
+  }
+  .portrait-photo {
+    width: 100%; max-width: 240px;
+    aspect-ratio: 3 / 4;
+    margin: 0 auto 24px; display: block;
+    object-fit: cover;
+    filter: sepia(0.25) contrast(1.05) brightness(0.98);
+    border: 1px solid var(--gold);
+    box-shadow: 0 6px 24px rgba(80, 50, 10, 0.18);
+  }
+  .portrait-name { font-family: "Playfair Display", serif; font-size: 26px; text-align: center; line-height: 1.2; }
+  .portrait-role { text-align: center; color: var(--gold-deep); font-family: "Cinzel", serif; font-size: 12px; letter-spacing: 0.22em; margin-top: 6px; }
+  .portrait-bio { margin-top: 22px; font-size: 17px; color: var(--ink-soft); }
+  .portrait-bio dt { font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.2em; color: var(--gold-deep); margin-top: 12px; }
+  .portrait-bio dd { font-size: 17px; }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline { margin-top: 50px; position: relative; padding-left: 38px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 14px; top: 6px; bottom: 6px;
+    width: 2px; background: linear-gradient(to bottom, var(--gold), var(--gold-deep));
+    opacity: 0.5;
+  }
+  .tl-item { position: relative; padding: 6px 0 36px; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -32px; top: 10px;
+    width: 16px; height: 16px;
+    background: var(--cream);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px var(--cream);
+  }
+  .tl-item::after {
+    content: ""; position: absolute; left: -27px; top: 15px;
+    width: 6px; height: 6px;
+    background: var(--gold-deep);
+    border-radius: 50%;
+  }
+  .tl-date { font-family: "Cinzel", serif; font-size: 13px; letter-spacing: 0.18em; color: var(--crimson); margin-bottom: 6px; }
+  .tl-title { font-family: "Playfair Display", serif; font-size: 22px; margin-bottom: 6px; }
+  .tl-text { color: var(--ink-soft); max-width: 600px; }
+
+  /* ---------- STAT CARDS ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 50px; }
+  @media (max-width: 820px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 28px 22px;
+    text-align: center;
+    position: relative;
+  }
+  .stat::before {
+    content: ""; position: absolute; inset: 5px; border: 1px solid var(--gold); opacity: 0.35; pointer-events: none;
+  }
+  .stat .value {
+    font-family: "Playfair Display", serif;
+    font-size: 38px;
+    line-height: 1;
+    color: var(--crimson);
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .stat .label { font-family: "Cinzel", serif; font-size: 10px; letter-spacing: 0.18em; color: var(--gold-deep); }
+  .stat .note { font-size: 14px; color: var(--muted); margin-top: 10px; font-style: italic; }
+
+  /* ---------- ESSENCE BLOCK ---------- */
+  .essence {
+    background: linear-gradient(135deg, var(--paper) 0%, var(--cream-2) 100%);
+    border: 1px solid var(--gold);
+    padding: 50px;
+    margin-top: 40px;
+    position: relative;
+  }
+  .essence::before, .essence::after {
+    content: ""; position: absolute; width: 26px; height: 26px;
+    border: 2px solid var(--gold-deep);
+  }
+  .essence::before { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+  .essence::after { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+  .essence h3 { font-family: "Cinzel", serif; font-size: 15px; letter-spacing: 0.25em; color: var(--crimson); margin-bottom: 22px; }
+  .essence .formula {
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    color: var(--ink);
+    text-align: center;
+    margin: 28px 0;
+    padding: 24px;
+    background: rgba(184, 137, 61, 0.08);
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+  }
+  .essence .formula em { color: var(--crimson); font-style: italic; }
+  .essence ul { list-style: none; padding: 0; }
+  .essence li { padding: 10px 0 10px 28px; position: relative; border-bottom: 1px dashed var(--line); font-size: 18px; }
+  .essence li:last-child { border-bottom: none; }
+  .essence li::before {
+    content: "❖"; position: absolute; left: 0; top: 10px; color: var(--gold-deep); font-size: 14px;
+  }
+
+  /* ---------- CONSEQUENCES ---------- */
+  .consequences { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 40px; }
+  @media (max-width: 820px) { .consequences { grid-template-columns: 1fr; } }
+  .cons-card {
+    background: var(--paper);
+    padding: 36px;
+    border: 1px solid var(--line);
+    position: relative;
+  }
+  .cons-card.positive { border-top: 4px solid var(--gold); }
+  .cons-card.negative { border-top: 4px solid var(--crimson); }
+  .cons-card h3 {
+    font-family: "Cinzel", serif;
+    font-size: 14px;
+    letter-spacing: 0.25em;
+    margin-bottom: 24px;
+  }
+  .cons-card.positive h3 { color: var(--gold-deep); }
+  .cons-card.negative h3 { color: var(--crimson); }
+  .cons-card ul { list-style: none; padding: 0; }
+  .cons-card li { padding: 14px 0; border-bottom: 1px dashed var(--line); padding-left: 30px; position: relative; }
+  .cons-card li:last-child { border-bottom: none; }
+  .cons-card li::before {
+    position: absolute; left: 0; top: 14px;
+    font-family: "Playfair Display", serif; font-size: 22px; line-height: 0.9;
+  }
+  .cons-card.positive li::before { content: "✦"; color: var(--gold); }
+  .cons-card.negative li::before { content: "✦"; color: var(--crimson); }
+  .cons-card li strong { font-family: "Playfair Display", serif; font-weight: 700; display: block; font-size: 19px; margin-bottom: 4px; color: var(--ink); }
+  .cons-card li span { font-size: 17px; color: var(--ink-soft); }
+
+  /* ---------- QUOTE ---------- */
+  .quote-block {
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 50px 30px;
+    position: relative;
+  }
+  .quote-block .marks { color: var(--gold); font-size: 80px; line-height: 0.4; font-family: "Playfair Display", serif; }
+  .quote-block blockquote {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: clamp(22px, 3vw, 32px);
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 24px 0;
+  }
+  .quote-block .author {
+    font-family: "Cinzel", serif;
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    color: var(--crimson);
+  }
+
+  /* ---------- CALCULATOR ---------- */
+  .calc-block {
+    background: linear-gradient(135deg, var(--paper) 0%, var(--cream-2) 100%);
+    border: 1px solid var(--gold);
+    padding: 50px 40px;
+    margin-top: 40px;
+    position: relative;
+  }
+  .calc-block::before, .calc-block::after {
+    content: ""; position: absolute; width: 26px; height: 26px;
+    border: 2px solid var(--gold-deep);
+  }
+  .calc-block::before { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+  .calc-block::after { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+
+  .calc-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 30px;
+    align-items: end;
+    margin-bottom: 36px;
+  }
+  @media (max-width: 720px) {
+    .calc-row { grid-template-columns: 1fr; }
+    .calc-arrow { transform: rotate(90deg); }
+  }
+  .calc-field { display: flex; flex-direction: column; gap: 10px; }
+  .calc-field label {
+    font-family: "Cinzel", serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--gold-deep);
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .calc-field input {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    background: var(--cream);
+    border: none;
+    border-bottom: 2px solid var(--gold);
+    padding: 14px 18px;
+    text-align: center;
+    color: var(--ink);
+    width: 100%;
+    transition: border-color .2s, background .2s;
+  }
+  .calc-field input:focus {
+    outline: none;
+    border-bottom-color: var(--crimson);
+    background: var(--paper);
+  }
+  /* hide arrow buttons for cleaner look */
+  .calc-field input::-webkit-outer-spin-button,
+  .calc-field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .calc-field input[type=number] { -moz-appearance: textfield; }
+
+  .calc-arrow {
+    font-size: 36px;
+    color: var(--gold-deep);
+    padding-bottom: 18px;
+    text-align: center;
+  }
+
+  .calc-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  .calc-presets button {
+    font-family: "Cinzel", serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold-deep);
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .calc-presets button:hover {
+    background: var(--gold);
+    color: var(--paper);
+    border-color: var(--gold-deep);
+  }
+
+  .calc-fun {
+    text-align: center;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--crimson);
+    min-height: 30px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    background: linear-gradient(180deg, var(--cream-2) 0%, #d8c89a 100%);
+    border-top: 3px double var(--gold);
+    padding: 50px 0 50px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  footer .signoff {
+    font-family: "Cinzel", serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold-deep);
+  }
+
+  /* ---------- REVEAL ANIMATION ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---------- COIN DECOR ---------- */
+  .coin-row { display: flex; justify-content: center; gap: 18px; margin: 36px 0 12px; }
+  .coin {
+    width: 64px; height: 64px;
+    background: radial-gradient(circle at 35% 30%, var(--gold-bright) 0%, var(--gold) 45%, var(--gold-deep) 100%);
+    border-radius: 50%;
+    box-shadow: inset 0 -3px 6px rgba(0,0,0,0.2), inset 0 3px 6px rgba(255, 240, 200, 0.4), 0 4px 16px rgba(80, 50, 10, 0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Cinzel", serif; font-size: 11px; color: var(--ink); letter-spacing: 0.1em;
+    border: 2px solid var(--gold-deep);
+  }
+  .coin small { display: block; text-align: center; font-size: 9px; letter-spacing: 0.05em; }
+
+  /* ============ MOBILE ADAPTATION ============ */
+  @media (max-width: 720px) {
+    body { font-size: 17px; line-height: 1.6; }
+    .container { padding: 0 20px; }
+    section { padding: 70px 0; }
+
+    /* Hero */
+    .hero { min-height: 100vh; padding: 60px 20px; }
+    .hero::before, .hero::after { left: 16px; right: 16px; height: 3px; }
+    .hero::before { top: 20px; }
+    .hero::after { bottom: 20px; }
+    .hero .eyebrow { font-size: 12px; margin-bottom: 22px; letter-spacing: 0.18em; }
+    .hero h1 { font-size: clamp(36px, 11vw, 56px); margin-bottom: 16px; }
+    .hero .dates { font-size: 16px; letter-spacing: 0.28em; margin-bottom: 26px; }
+    .hero .lead { font-size: 18px; padding: 0 8px; }
+    .hero .scroll-cue { bottom: 36px; font-size: 11px; letter-spacing: 0.22em; }
+
+    /* Section headers */
+    .section-num { font-size: 11px; letter-spacing: 0.18em; }
+    h2 { font-size: clamp(26px, 7vw, 36px); }
+    .section-lead { font-size: 17px; }
+
+    /* Ornaments */
+    .ornament { gap: 12px; margin: 22px 0; }
+    .ornament .line { max-width: 90px; }
+    .ornament svg { width: 24px; height: 24px; }
+
+    /* Drop cap */
+    .prose p.drop::first-letter { font-size: 3.6em; margin: 6px 8px 0 0; }
+
+    /* Portrait card */
+    .portrait-card { padding: 24px; }
+    .portrait-photo { max-width: 200px; }
+    .portrait-name { font-size: 22px; }
+    .portrait-bio dd { font-size: 16px; }
+
+    /* Timeline */
+    .timeline { padding-left: 28px; margin-top: 36px; }
+    .timeline::before { left: 8px; }
+    .tl-item::before { left: -26px; width: 14px; height: 14px; }
+    .tl-item::after { left: -22px; width: 5px; height: 5px; top: 14px; }
+    .tl-date { font-size: 12px; letter-spacing: 0.14em; }
+    .tl-title { font-size: 19px; }
+    .tl-text { font-size: 16px; }
+
+    /* Stats */
+    .stats { gap: 14px; margin-top: 36px; }
+    .stat { padding: 22px 14px; }
+    .stat::before { inset: 4px; }
+    .stat .value { font-size: 30px; }
+    .stat .label { font-size: 9px; letter-spacing: 0.14em; }
+    .stat .note { font-size: 13px; margin-top: 8px; }
+
+    /* Essence */
+    .essence { padding: 30px 22px; margin-top: 30px; }
+    .essence::before, .essence::after { width: 18px; height: 18px; }
+    .essence h3 { font-size: 12px; letter-spacing: 0.22em; margin-bottom: 18px; }
+    .essence .formula { font-size: 20px; padding: 18px 12px; margin: 22px 0; line-height: 1.4; }
+    .essence li { font-size: 16px; padding: 10px 0 10px 24px; }
+
+    /* Coins */
+    .coin-row { gap: 12px; margin: 28px 0 10px; }
+    .coin { width: 52px; height: 52px; font-size: 10px; }
+    .coin small { font-size: 8px; }
+
+    /* Consequences */
+    .consequences { gap: 22px; margin-top: 30px; }
+    .cons-card { padding: 26px 22px; }
+    .cons-card h3 { font-size: 12px; letter-spacing: 0.2em; margin-bottom: 18px; }
+    .cons-card li { padding: 12px 0 12px 26px; }
+    .cons-card li::before { font-size: 18px; top: 12px; }
+    .cons-card li strong { font-size: 17px; }
+    .cons-card li span { font-size: 15px; }
+
+    /* Quote */
+    .quote-block { padding: 30px 12px; }
+    .quote-block .marks { font-size: 56px; }
+    .quote-block blockquote { font-size: 22px; line-height: 1.45; margin: 18px 0; }
+    .quote-block .author { font-size: 11px; letter-spacing: 0.2em; }
+
+    /* Calculator */
+    .calc-block { padding: 36px 20px; }
+    .calc-block::before, .calc-block::after { width: 18px; height: 18px; top: 8px; left: 8px; }
+    .calc-block::after { top: auto; left: auto; bottom: 8px; right: 8px; }
+    .calc-row { gap: 18px; margin-bottom: 28px; }
+    .calc-field label { font-size: 10px; letter-spacing: 0.2em; }
+    .calc-field input { font-size: clamp(26px, 9vw, 36px); padding: 10px 12px; }
+    .calc-arrow { font-size: 28px; padding: 4px 0; transform: rotate(90deg); }
+    .calc-presets { gap: 8px; margin-bottom: 18px; }
+    .calc-presets button { font-size: 10px; padding: 8px 12px; letter-spacing: 0.14em; }
+    .calc-fun { font-size: 17px; padding-top: 10px; }
+
+    /* Footer */
+    footer { padding: 36px 0; }
+    footer .signoff { font-size: 10px; letter-spacing: 0.24em; }
+  }
+
+  /* extra-small phones */
+  @media (max-width: 380px) {
+    .container { padding: 0 16px; }
+    .hero h1 { font-size: 34px; }
+    .hero .dates { font-size: 14px; letter-spacing: 0.22em; }
+    h2 { font-size: 24px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .calc-presets button { font-size: 9px; padding: 7px 10px; }
+    .coin { width: 46px; height: 46px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="eyebrow caps">Российская империя · конец XIX века</div>
+  <h1>Денежная реформа<br/>Витте</h1>
+  <div class="dates">MDCCCXCV — MDCCCXCVII</div>
+  <p class="lead">Как Россия пришла к золотому стандарту и что это дало её экономике на пороге нового столетия.</p>
+  <div class="scroll-cue caps">прокрутить ↓</div>
+</header>
+
+<!-- ============ КОНТЕКСТ ============ -->
+<section id="context">
+  <div class="container">
+    <div class="section-num caps">I. — предыстория</div>
+    <h2>Россия накануне реформы</h2>
+    <div class="ornament">
+      <div class="line"></div>
+      <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 2 L20 12 L30 12 L22 18 L25 28 L16 22 L7 28 L10 18 L2 12 L12 12 Z"/></svg>
+      <div class="line"></div>
+    </div>
+
+    <div class="prose">
+      <p class="drop">К началу 1890-х годов в Российской империи сосуществовали две валюты — серебряный и обесцененный бумажный рубль. Резкие колебания курса делали невозможным долгосрочное планирование, отпугивали иностранных инвесторов и тормозили промышленный рост.</p>
+      <p>За пределами страны мир стремительно переходил на золотой стандарт: Германия, Франция, США, скандинавские государства уже привязали свои валюты к золоту. Россия с её аграрной экономикой и медленной индустриализацией оставалась на периферии мировой финансовой системы.</p>
+      <p>Министр финансов <strong>Сергей Витте</strong>, занявший этот пост в 1892 году, поставил задачу превратить рубль в одну из самых устойчивых валют Европы — и тем самым открыть Россию для большого иностранного капитала.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="value">×1,5</div>
+        <div class="label">девальвация рубля</div>
+        <div class="note">бумажный рубль стоил ~⅔ номинала</div>
+      </div>
+      <div class="stat">
+        <div class="value">1 092</div>
+        <div class="label">млн руб. золота</div>
+        <div class="note">запас Госбанка к 1897 г.</div>
+      </div>
+      <div class="stat">
+        <div class="value">8%</div>
+        <div class="label">рост промышленности</div>
+        <div class="note">средний за 1890-е</div>
+      </div>
+      <div class="stat">
+        <div class="value">60%</div>
+        <div class="label">иностранного капитала</div>
+        <div class="note">в металлургии и нефтянке к 1900</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ВИТТЕ ============ -->
+<section id="witte">
+  <div class="container">
+    <div class="section-num caps">II. — архитектор реформы</div>
+    <h2>Сергей Юльевич Витте</h2>
+    <p class="section-lead">Министр финансов 1892–1903. Председатель Совета министров 1905–1906. Главный идеолог индустриализации поздней империи.</p>
+
+    <div class="ornament">
+      <div class="line"></div>
+      <svg viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <div class="line"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="prose">
+        <p>Выходец из обрусевшей немецкой семьи, инженер по образованию, Витте начинал карьеру управляющим Юго-Западными железными дорогами. На посту министра финансов он опирался на три инструмента: жёсткую бюджетную политику, винную монополию и привлечение иностранных займов.</p>
+        <p>Реформа была подготовлена в обстановке закрытых обсуждений. Большая часть Госсовета выступала против — опасались сокращения бумажной эмиссии и удара по экспортёрам зерна. Витте провёл указ напрямую через Николая II, минуя обычный законодательный путь.</p>
+        <p>За четыре года — с 1893 по 1897 — золотой запас был наращён почти втрое, курс кредитного рубля стабилизирован, а после реформы 1897 года рубль стал свободно конвертируемой валютой.</p>
+      </div>
+      <div class="portrait-card">
+        <img class="portrait-photo" src="witte.jpg" alt="Портрет С. Ю. Витте">
+        <div class="portrait-name">С. Ю. Витте</div>
+        <div class="portrait-role">Министр финансов</div>
+        <dl class="portrait-bio">
+          <dt>годы жизни</dt><dd>1849—1915</dd>
+          <dt>пост</dt><dd>Министр финансов 1892—1903</dd>
+          <dt>главные дела</dt><dd>винная монополия (1894), реформа рубля (1895—1897), Транссиб, манифест 17 октября 1905 г.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ХРОНОЛОГИЯ ============ -->
+<section id="timeline">
+  <div class="container">
+    <div class="section-num caps">III. — ход реформы</div>
+    <h2>Хронология 1895–1898</h2>
+    <p class="section-lead">Реформа проведена ступенчато: сначала легализованы расчёты в золоте, затем установлен новый курс, и только потом запущена эмиссия золотого рубля.</p>
+
+    <div class="ornament">
+      <div class="line"></div>
+      <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 4 L18 14 L28 16 L18 18 L16 28 L14 18 L4 16 L14 14 Z"/></svg>
+      <div class="line"></div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">8 мая 1895</div>
+        <div class="tl-title">Разрешение расчётов в золотой валюте</div>
+        <div class="tl-text">Указ императора разрешает сделки в золотой монете и приём её всеми государственными учреждениями. Подготовительный этап реформы.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">лето 1895 — осень 1896</div>
+        <div class="tl-title">Параллельное хождение валют</div>
+        <div class="tl-text">Кредитный рубль и золото обращаются одновременно. Госбанк скупает золото для пополнения запаса, выпускает облигации внешних займов в Париже и Брюсселе.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">3 января 1897</div>
+        <div class="tl-title">Указ о золотом рубле</div>
+        <div class="tl-text">Установлено новое золотое содержание: 1 рубль = 17,424 доли (0,7742 г) чистого золота. Империал номиналом 10 рублей переименован в 15-рублёвую монету — фактически девальвация на ⅓.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">29 августа 1897</div>
+        <div class="tl-title">Реформа Государственного банка</div>
+        <div class="tl-text">Госбанк получает монопольное право эмиссии. Кредитные билеты обеспечены золотом не менее чем на ½ их номинальной стоимости; сверх 600 млн руб. — на 100%. Рубль становится свободно конвертируемой валютой.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">7 июня 1899</div>
+        <div class="tl-title">Монетный устав</div>
+        <div class="tl-text">Юридическое оформление золотомонетного стандарта. Серебряная и медная монеты переходят в разряд разменных. Реформа закреплена окончательно.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ СУТЬ ============ -->
+<section id="essence">
+  <div class="container">
+    <div class="section-num caps">IV. — суть преобразования</div>
+    <h2>Что именно изменилось</h2>
+
+    <div class="coin-row">
+      <div class="coin">5<small>руб.</small></div>
+      <div class="coin">10<small>руб.</small></div>
+      <div class="coin">15<small>руб.</small></div>
+    </div>
+
+    <div class="essence">
+      <h3>Содержание реформы</h3>
+      <div class="formula">
+        1 рубль = <em>0,774234</em> грамма чистого золота
+      </div>
+      <ul>
+        <li><strong>Золотомонетный стандарт.</strong> Кредитный рубль свободно обменивался на золото в Госбанке по фиксированному курсу — без ограничений и комиссий.</li>
+        <li><strong>Девальвация на ⅓.</strong> Прежний империал в 10 рублей стал стоить 15 рублей: это позволило согласовать золотое содержание с реальной покупательной способностью бумажного рубля.</li>
+        <li><strong>Эмиссионная монополия Госбанка.</strong> Печатать деньги мог только он, и не более чем на сумму вдвое больше золотого запаса.</li>
+        <li><strong>Новые номиналы.</strong> Чеканились монеты в 5, 10 и 15 рублей золотом, плюс серебряные и медные разменные.</li>
+        <li><strong>Конвертируемость.</strong> Россия впервые получила валюту, свободно принимаемую на всех мировых биржах.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПОСЛЕДСТВИЯ ============ -->
+<section id="consequences">
+  <div class="container">
+    <div class="section-num caps">V. — последствия</div>
+    <h2>Что реформа дала и что забрала</h2>
+    <p class="section-lead">Реформа Витте — одно из самых противоречивых решений в истории русской экономики. С одной стороны — индустриальный взлёт, с другой — углубление социального раскола и зависимости от внешних рынков.</p>
+
+    <div class="ornament">
+      <div class="line"></div>
+      <svg viewBox="0 0 32 32" fill="currentColor"><path d="M4 16 L12 8 L16 12 L20 8 L28 16 L20 24 L16 20 L12 24 Z"/></svg>
+      <div class="line"></div>
+    </div>
+
+    <div class="consequences">
+      <div class="cons-card positive">
+        <h3>+ что дала</h3>
+        <ul>
+          <li>
+            <strong>Устойчивый рубль</strong>
+            <span>Конвертируемость до 1914 года; рубль вошёл в число самых надёжных валют мира.</span>
+          </li>
+          <li>
+            <strong>Приток иностранного капитала</strong>
+            <span>За 1893–1900 гг. инвестиции в промышленность выросли в 3,5 раза. Французские, бельгийские, немецкие банки финансировали металлургию, химию, нефтянку.</span>
+          </li>
+          <li>
+            <strong>Индустриальный рывок</strong>
+            <span>Темпы промышленного роста — 8–9% в год, один из самых высоких показателей в мире. Россия выходит на 4–5-е место по выплавке стали.</span>
+          </li>
+          <li>
+            <strong>Транссиб и железные дороги</strong>
+            <span>Государственное финансирование инфраструктуры стало возможным благодаря устойчивости бюджета. К 1903 г. построено более 27 000 вёрст.</span>
+          </li>
+          <li>
+            <strong>Признание на мировых рынках</strong>
+            <span>Российские облигации торговались наравне с французскими и немецкими. Империя вошла в финансовую систему Запада.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="cons-card negative">
+        <h3>− что забрала</h3>
+        <ul>
+          <li>
+            <strong>Удар по экспортёрам зерна</strong>
+            <span>«Дорогой» рубль сделал русский хлеб менее конкурентным. Аграрный сектор — основа экономики — терял доходы.</span>
+          </li>
+          <li>
+            <strong>Жёсткая зависимость от золота</strong>
+            <span>Любой отток золотого запаса (война, паника) автоматически сжимал денежную массу — экономика теряла ликвидность.</span>
+          </li>
+          <li>
+            <strong>Рост внешнего долга</strong>
+            <span>К 1914 году Россия — крупнейший должник Европы. Платежи по займам поглощали значительную часть бюджета.</span>
+          </li>
+          <li>
+            <strong>Налоговый пресс на крестьян</strong>
+            <span>Стабильность бюджета поддерживалась косвенными налогами и винной монополией, что больнее всего било по деревне.</span>
+          </li>
+          <li>
+            <strong>Социальное напряжение</strong>
+            <span>Стремительная индустриализация без социальной модернизации — фон для революции 1905 года.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЦИТАТА ============ -->
+<section id="quote" style="background: linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);">
+  <div class="container">
+    <div class="quote-block">
+      <div class="marks">&ldquo;</div>
+      <blockquote>
+        Денежное обращение, основанное на металле, есть благо; всякое другое — есть зло, рано или поздно влекущее за собой расстройство финансов и народного хозяйства.
+      </blockquote>
+      <div class="small-ornament">
+        <svg viewBox="0 0 28 14" fill="currentColor"><path d="M0 7 L10 7 L14 2 L18 7 L28 7" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+      </div>
+      <div class="author">С. Ю. Витте · «Воспоминания»</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ИТОГ ============ -->
+<section id="legacy">
+  <div class="container">
+    <div class="section-num caps">VI. — итог</div>
+    <h2>Наследие реформы</h2>
+    <div class="ornament">
+      <div class="line"></div>
+      <svg viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="3"/><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="0.5"/></svg>
+      <div class="line"></div>
+    </div>
+
+    <div class="prose">
+      <p class="drop">Реформа Витте сделала Россию полноправным участником мировой золотой системы. До начала Первой мировой войны рубль оставался одной из крепчайших валют, а империя — крупнейшим заёмщиком и заёмодавцем Европы.</p>
+      <p>Но цена этой стабильности оказалась высока: монетарная жёсткость, экспортные потери в аграрном секторе и налоговое давление подготовили почву для социальных потрясений начала XX века. Витте сам впоследствии признавал, что финансовая стабилизация без аграрной и социальной реформы — половинчатое решение.</p>
+      <p>Опыт реформы 1895–1897 годов остаётся ключевым кейсом в истории русской экономики: пример того, как монетарная политика может одновременно открыть стране новые горизонты роста и обнажить её структурные слабости.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ КАЛЬКУЛЯТОР ============ -->
+<section id="calc">
+  <div class="container">
+    <div class="section-num caps">VII. — попробуй сам</div>
+    <h2>Касса золотого рубля</h2>
+    <p class="section-lead">Курс реформы 1897 года: один рубль — это 0,774234 грамма чистого золота. Введи сумму и узнай, сколько металла дал бы тебе Государственный банк.</p>
+
+    <div class="ornament">
+      <div class="line"></div>
+      <svg viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <div class="line"></div>
+    </div>
+
+    <div class="calc-block">
+      <div class="calc-row">
+        <div class="calc-field">
+          <label>Кредитных рублей</label>
+          <input type="number" id="rubles" value="100" min="0" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-arrow">⇌</div>
+        <div class="calc-field">
+          <label>Грамм золота</label>
+          <input type="number" id="grams" value="77.4234" min="0" step="any" inputmode="decimal">
+        </div>
+      </div>
+
+      <div class="calc-presets">
+        <button data-rub="1">1 руб.</button>
+        <button data-rub="5">5 руб.</button>
+        <button data-rub="10">10 руб.</button>
+        <button data-rub="15">империал · 15 руб.</button>
+        <button data-rub="100">100 руб.</button>
+        <button data-rub="1000">1 000 руб.</button>
+      </div>
+
+      <div class="calc-fun" id="calcFun">≈ ничего, империя ничего не должна</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="signoff">· учебный проект · 2026 ·</div>
+  </div>
+</footer>
+
+<script>
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('section .container > *, section .prose p, .tl-item, .stat, .cons-card, .essence, .quote-block, .portrait-card').forEach(el => {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+
+  // Calculator
+  const RATE = 0.774234;
+  const rub = document.getElementById('rubles');
+  const gr  = document.getElementById('grams');
+  const fun = document.getElementById('calcFun');
+
+  function trim(n, digits) {
+    if (!isFinite(n) || isNaN(n)) return '0';
+    return parseFloat(n.toFixed(digits)).toString();
+  }
+
+  function funFact(r) {
+    if (!r || r <= 0)      return '≈ ничего, империя ничего не должна';
+    if (r < 0.5)           return '≈ медяки на чай и калач';
+    if (r <= 1)            return '≈ суточный заработок мастерового или фунт мяса';
+    if (r <= 5)            return '≈ цена приличного обеда в ресторане «Эрмитаж»';
+    if (r <= 15)           return '≈ один империал золотом или хорошие сапоги';
+    if (r <= 50)           return '≈ месячный наём комнаты в Петербурге';
+    if (r <= 200)          return '≈ годовой заработок фабричного рабочего';
+    if (r <= 600)          return '≈ годовое жалованье чиновника среднего ранга';
+    if (r <= 3000)         return '≈ доходный дом в губернском городе';
+    if (r <= 100000)       return '≈ инвестиция в небольшой завод';
+    if (r <= 5000000)      return '≈ участок Транссиба длиной в версту';
+    return '≈ годовой бюджет уездного города';
+  }
+
+  function update(source) {
+    const r = parseFloat(String(rub.value).replace(',', '.'));
+    const g = parseFloat(String(gr.value).replace(',', '.'));
+    if (source === 'rub') {
+      const out = (isNaN(r) ? 0 : r) * RATE;
+      gr.value = trim(out, 6);
+    } else {
+      const out = (isNaN(g) ? 0 : g) / RATE;
+      rub.value = trim(out, 4);
+    }
+    fun.textContent = funFact(parseFloat(rub.value) || 0);
+  }
+
+  rub.addEventListener('input', () => update('rub'));
+  gr.addEventListener('input',  () => update('gr'));
+  document.querySelectorAll('.calc-presets button').forEach(b => {
+    b.addEventListener('click', () => { rub.value = b.dataset.rub; update('rub'); });
+  });
+  update('rub');
+</script>
+
+</body>
+</html>
